@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BottomTabBar, Tabs } from 'expo-router/tabs';
 import { View, type ColorValue } from 'react-native';
+import { melodiConfigured } from '../../lib/melodi';
 import MiniPlayer from '../../ui/MiniPlayer';
 import { colors } from '../../ui/theme';
 
@@ -29,7 +30,8 @@ export default function TabsLayout() {
       )}
     >
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: icon('home') }} />
-      <Tabs.Screen name="melodi" options={{ title: 'Melodi AI', tabBarIcon: icon('sparkles') }} />
+      {/* Hidden in the plain build (no EXPO_PUBLIC_MELODI_URL in .env). */}
+      <Tabs.Screen name="melodi" options={{ title: 'Melodi AI', tabBarIcon: icon('sparkles'), href: melodiConfigured ? undefined : null }} />
       <Tabs.Screen name="search" options={{ title: 'Search', tabBarIcon: icon('search') }} />
       <Tabs.Screen name="library" options={{ title: 'Library', tabBarIcon: icon('library') }} />
     </Tabs>
